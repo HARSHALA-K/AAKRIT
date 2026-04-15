@@ -1,70 +1,54 @@
 # Aarkit Cinematic Solutions
 
-A high-fidelity portfolio website that redefines digital storytelling through an immersive horizontal scrolling experience.
+# Portfolio Page
+
+This README provides an overview of the Portfolio Page (`Projects.tsx`), a React component that beautifully displays a grid of YouTube videos fetched dynamically from a Supabase database.
 
 ## Overview
 
-This project showcases "Aarkit Cinematic Solutions", a creative studio specializing in high-impact commercials, narrative films, and experiential campaigns. The website itself is a statement of their craft, featuring:
+The Portfolio component is designed with a premium, glassmorphism aesthetic. Features include:
+- A responsive, responsive-first CSS grid layout ("Bento layout").
+- In-place video playback directly from the grid cards.
+- A "glass" card effect with glowing borders and smooth hover states.
+- Dynamic data fetching from a Supabase backend to load project videos. 
+- A fallback to dummy data if the database is inaccessible or empty.
 
--   **Horizontal Scrolling Journey**: A unique desktop navigation experience that transforms vertical scroll into horizontal movement.
--   **Interactive Mascot**: A detailed Lottie-animated character that walks, idles, and reacts to the user's progress.
--   **Seamless Parallax**: Background elements move at different speeds to create depth.
--   **3D/Interactive Elements**: Includes a "Drone Showcase" page with interactive 3D components.
+## Files
+- `Projects.tsx`: The main React component that encompasses the entire portfolio layout, styles, and logic.
 
-## Tech Stack
+## Technical Details
 
-Built with a modern, performance-focused stack:
+### Technologies Used
+- **React**: Functional component using Hooks (`useState`, `useEffect`, `useMemo`).
+- **Supabase**: Backend-as-a-service used to store and fetch the portfolio video links.
+- **CSS / Embedded Styles**: The styles are injected locally via a `<style>` block to maintain total control over the CSS variables, media queries, and the intricate "glassmorphism" visual effects.
+- **Tailwind CSS**: Used sparingly alongside the custom CSS block for basic container layouts and typography utilities.
 
--   **Framework**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
--   **Build Tool**: [Vite](https://vitejs.dev/)
--   **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
--   **Animation**:
-    -   [Framer Motion](https://www.framer.com/motion/) for layout transitions and scroll-linked effects.
-    -   [GSAP](https://greensock.com/gsap/) for complex timeline sequences.
-    -   [Lottie Web](https://airbnb.io/lottie/#/web) for lightweight, high-quality vector animations (the mascot).
--   **Routing**: [React Router](https://reactrouter.com/)
+### Data Model
+The database table `portfolio` in Supabase stores the video links. The component expects rows matching the `Video` interface:
+```typescript
+interface Video {
+  id: number;
+  youtube_url?: string;
+  link?: string;
+  url?: string;
+  video_link?: string;
+  video_url?: string;
+  Title?: string;
+}
+```
 
-## Getting Started
+The component automatically parses standard YouTube links to extract the video ID and embed the player cleanly (`rel=0&modestbranding=1&playsinline=1`).
 
-### Prerequisites
+### User Interface & Styling
+- **Glassmorphism Theme**: Achieved through strict custom CSS inside `portfolioStyles`. It uses `backdrop-filter: blur(8px) saturate(1.2)`, overlaid gradients, and intricate box shadows.
+- **Responsive Layouts**: Contains detailed media queries ensuring the grid adapts gracefully from ultra-wide 4K monitors down to mobile screens.
+- **Fixed Slots**: By default, the layout ensures a consistent aesthetic by rendering a minimum of 6 grid slots (`PORTFOLIO_SLOTS = 6`). If fewer videos exist, decorative empty slots are displayed to preserve the Bento look.
 
--   Node.js (LTS version recommended)
--   npm or yarn
+## Maintenance
 
-### Installation
-
-1.  Clone the repository:
-    ```bash
-    git clone https://github.com/rustyy1/aakritcinematicsolutions.git
-    cd aakritcinematicsolutions
-    ```
-
-2.  Install dependencies:
-    ```bash
-    npm install
-    # or
-    yarn install
-    ```
-
-3.  Start the development server:
-    ```bash
-    npm run dev
-    # or
-    yarn dev
-    ```
-
-4.  Open http://localhost:5173 to view the site.
-
-## Key Components
-
-### `HomeExperience.tsx`
-The main entry point for the landing page. It manages the loading state and renders the `HorizontalScrollContainer`.
-
-### `HorizontalScrollContainer.tsx`
-Handles the translation of vertical scroll events into horizontal translation for desktop users. It ensures the smooth scrolling feel and coordinates with the mascot's movement.
-
-### `Mascot.tsx`
-The heart of the site's personality. This component controls the Lottie animations (`idle`, `walk`, `landing`) and positions the character based on scroll progress.
+### Updating Videos
+Because the component connects directly to Supabase (`order('id', { ascending: false })`), any newly inserted videos in the database will automatically appear at the top of the grid upon a page refresh.
 
 ### `SeamlessBackground.tsx`
 Creates the infinite scrolling background effect using SVGs and Framer Motion.
